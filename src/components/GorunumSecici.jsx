@@ -1,3 +1,5 @@
+import Yedek from './Yedek'
+
 // Ana ekranın en altında: üç görünüm arasında geçiş
 export const GORUNUMLER = [
   { id: 'renkli', ad: '1. Görünüm' },
@@ -29,6 +31,7 @@ export default function GorunumSecici({ tasarim, onSec }) {
           )
         })}
       </div>
+      <Yedek />
     </div>
   )
 }

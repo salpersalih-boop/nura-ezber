@@ -262,14 +262,14 @@
       "ayetler": [
         {
           "no": 1,
-          "arapca": "اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ",
-          "okunus": "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed",
-          "meal": "Allah'ım! Efendimiz Muhammed'e ve âline rahmet eyle."
+          "arapca": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ",
+          "okunus": "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed",
+          "meal": "Allah'ım! Muhammed'e ve âline rahmet eyle."
         },
         {
           "no": 2,
-          "arapca": "كَمَا صَلَّيْتَ عَلٰى سَيِّدِنَا اِبْرَاهِيمَ وَعَلٰى اٰلِ سَيِّدِنَا اِبْرَاهِيمَ",
-          "okunus": "Kemâ sallayte alâ seyyidinâ İbrâhîme ve alâ âli seyyidinâ İbrâhîm",
+          "arapca": "كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ",
+          "okunus": "Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm",
           "meal": "İbrahim'e ve İbrahim'in âline rahmet ettiğin gibi."
         },
         {
@@ -287,14 +287,14 @@
       "ayetler": [
         {
           "no": 1,
-          "arapca": "اَللّٰهُمَّ بَارِكْ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ",
-          "okunus": "Allâhümme bârik alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed",
-          "meal": "Allah'ım! Efendimiz Muhammed'e ve âline bereket ver."
+          "arapca": "اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ",
+          "okunus": "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed",
+          "meal": "Allah'ım! Muhammed'e ve âline bereket ver."
         },
         {
           "no": 2,
-          "arapca": "كَمَا بَارَكْتَ عَلٰى سَيِّدِنَا اِبْرَاهِيمَ وَعَلٰى اٰلِ سَيِّدِنَا اِبْرَاهِيمَ",
-          "okunus": "Kemâ bârekte alâ seyyidinâ İbrâhîme ve alâ âli seyyidinâ İbrâhîm",
+          "arapca": "كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ",
+          "okunus": "Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm",
           "meal": "İbrahim'e ve İbrahim'in âline bereket verdiğin gibi."
         },
         {
@@ -606,7 +606,7 @@
         {
           "no": 4,
           "arapca": "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
-          "okunus": "Ve min şerrin neffâsâti fîl ukad",
+          "okunus": "Ve min şerrin neffâsâti fil ukad",
           "meal": "düğümlere üfleyenlerin şerrinden,"
         },
         {
@@ -680,7 +680,7 @@
         {
           "no": 3,
           "arapca": "لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",
-          "okunus": "Lehû mâ fîs semâvâti ve mâ fîl ard",
+          "okunus": "Lehû mâ fis semâvâti ve mâ fil ard",
           "meal": "Göklerdeki ve yerdeki her şey O'nundur."
         },
         {
