@@ -144,7 +144,7 @@ export default function Yedek() {
               <button type="button" onClick={() => setBekleyen(null)} className={`${dugme} bg-slate-700 text-slate-100 hover:bg-slate-600`}>
                 Vazgeç
               </button>
-              <button type="button" onClick={yukle} className={`${dugme} bg-emerald-400 text-slate-900 hover:bg-emerald-300`}>
+              <button type="button" onClick={yukle} className={`${dugme} bg-emerald-400 text-neutral-950 hover:bg-emerald-300`}>
                 Yedeği yükle
               </button>
             </div>
@@ -159,7 +159,7 @@ export default function Yedek() {
                 Yedekten yükle
               </button>
             </div>
-            <p role="status" className={`mt-2 text-center text-xs ${mesaj?.hata ? 'text-rose-300' : 'text-slate-400'}`}>
+            <p role="status" className={`mt-2 text-center text-xs ${mesaj?.hata ? 'font-semibold text-uyari' : 'text-slate-400'}`}>
               {mesaj?.metin ?? (tarihYaz(sonYedek) ? `Son yedek: ${tarihYaz(sonYedek)}` : 'Henüz yedek almadın.')}
             </p>
           </>

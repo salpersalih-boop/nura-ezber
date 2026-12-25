@@ -6,19 +6,52 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --color-uyari: #fda4af;
 }
 
-/* Uygulama yalnızca karanlık modda çalışır */
+/* 3. görünüm karanlık. 1. ve 2. görünüm aynı bileşenleri kendi renkleriyle kullanır. */
 :root {
   color-scheme: dark;
 }
+html[data-tema="yol"] {
+  color-scheme: light;
+  --font-sans: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --color-slate-900: #d5f2e8;
+  --color-slate-800: #ffffff;
+  --color-slate-700: #c3e4d8;
+  --color-slate-600: #a9d3c4;
+  --color-slate-500: #3f675d;
+  --color-slate-400: #37605a;
+  --color-slate-300: #07604c;
+  --color-slate-200: #123f38;
+  --color-slate-100: #123f38;
+  --color-slate-50: #0c2f2a;
+  --color-uyari: #a3123f;
+}
+html[data-tema="yol"] body { font-weight: 500; }
+html[data-tema="vitray"] {
+  --font-sans: "Urbanist", system-ui, sans-serif;
+  --color-slate-900: #17152b;
+  --color-slate-800: #26234a;
+  --color-slate-700: #3a3668;
+  --color-slate-600: #4f4a85;
+  --color-slate-500: #b3b2d8;
+  --color-slate-400: #c9cbea;
+  --color-slate-300: #ffd36e;
+  --color-slate-200: #f4f3ff;
+  --color-slate-100: #f4f3ff;
+}
+html[data-tema="vitray"] body { font-weight: 500; }
+
+.svg-tus { cursor: pointer; outline: none; }
+.svg-tus:focus-visible { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #2563eb); }
 
 body {
   -webkit-tap-highlight-color: transparent;
 }
 
 .alt-cubuk {
-  background: linear-gradient(to top, #0f172a 60%, rgb(15 23 42 / 0));
+  background: linear-gradient(to top, var(--color-slate-900) 60%, transparent);
 }
 
 /* ---------- 3. Görünüm animasyonları ---------- */
@@ -80,7 +113,27 @@ body {
 }
 .k-soluk { animation: k-soluk 2.2s ease-in-out infinite; }
 
+/* ---------- 1. Görünüm: Mekke yolu ---------- */
+@keyframes y-yag { to { transform: translate(-60.16px, 640px); } }
+@keyframes y-kar {
+  50% { transform: translate(9px, 320px); }
+  100% { transform: translate(0, 640px); }
+}
+@keyframes y-bulut { to { transform: translateX(14px); } }
+.y-yagmur { animation: y-yag 1.7s linear infinite; }
+.y-kar { animation: y-kar 13s linear infinite; }
+.y-bulut { animation: y-bulut 16s ease-in-out infinite alternate; }
+
+/* ---------- 2. Görünüm: Vitray ---------- */
+@keyframes v-yak {
+  from { opacity: 0; }
+  45% { opacity: 0.9; filter: brightness(1.8); }
+  to { opacity: 1; filter: none; }
+}
+.v-yak { animation: v-yak 1.8s ease-out 0.3s both; }
+
 @media (prefers-reduced-motion: reduce) {
+  .y-yagmur, .y-kar, .y-bulut, .v-yak { animation: none; }
   .k-soluk, .k-kivilcim, .k-parla,
   .k-yukari, .k-aurora, .k-nabiz, .k-ciz, .k-dolum, .k-pop, .k-isilti, .k-don { animation: none; }
 }

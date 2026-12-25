@@ -2,8 +2,8 @@ import Yedek from './Yedek'
 
 // Ana ekranın en altında: üç görünüm arasında geçiş
 export const GORUNUMLER = [
-  { id: 'renkli', ad: '1. Görünüm' },
-  { id: 'zarif', ad: '2. Görünüm' },
+  { id: 'yol', ad: '1. Görünüm' },
+  { id: 'vitray', ad: '2. Görünüm' },
   { id: 'kadran', ad: '3. Görünüm' },
 ]
 

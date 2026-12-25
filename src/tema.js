@@ -1,5 +1,20 @@
 // Her vakit için renk teması. Sınıflar tam yazıldı ki Tailwind bulabilsin.
 export const TEMA = {
+  // 1. ve 2. görünümün çalışma ekranı renkleri
+  yol: {
+    ikon: 'diger',
+    metin: 'text-[#07604c]',
+    dugme: 'bg-[#0a7f65] text-white hover:bg-[#07604c]',
+    pill: 'bg-[#ffd25c] text-[#123f38]',
+    aktif: 'bg-[#d42a5f] font-semibold text-white',
+  },
+  vitray: {
+    ikon: 'diger',
+    metin: 'text-[#ffd36e]',
+    dugme: 'bg-[#ffb020] text-[#241500] hover:bg-[#ffc14d]',
+    pill: 'bg-[#ffb020]/20 text-[#ffd36e]',
+    aktif: 'bg-[#ffb020] font-semibold text-[#241500]',
+  },
   'sabah': {
     ikon: 'sabah',
     kart: 'from-sky-500/25 to-indigo-500/5',

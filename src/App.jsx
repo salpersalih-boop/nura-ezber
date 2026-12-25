@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import data from './data.json'
-import DailyChecklist from './components/DailyChecklist'
-import NamazSayfasi from './components/NamazSayfasi'
+import YolAnaEkran from './components/yol/YolAnaEkran'
+import YolListe from './components/yol/YolListe'
+import VitrayAnaEkran from './components/vitray/VitrayAnaEkran'
+import VitrayListe from './components/vitray/VitrayListe'
 import LearningMode from './components/LearningMode'
 import useChecklist from './hooks/useChecklist'
 import useVakitler from './hooks/useVakitler'
 import useTasarim from './hooks/useTasarim'
-import ZarifAnaEkran from './components/zarif/ZarifAnaEkran'
-import ZarifNamazSayfasi from './components/zarif/ZarifNamazSayfasi'
 import KadranAnaEkran from './components/kadran/KadranAnaEkran'
 import TesbihSayfasi from './components/kadran/TesbihSayfasi'
 import Aurora from './components/kadran/Aurora'
@@ -30,8 +30,8 @@ export default function App() {
   }
   const v = useVakitler()
   const [tasarim, setTasarim] = useTasarim()
-  const AnaEkran = { renkli: DailyChecklist, zarif: ZarifAnaEkran, kadran: KadranAnaEkran }[tasarim] ?? DailyChecklist
-  const ListeSayfasi = { renkli: NamazSayfasi, zarif: ZarifNamazSayfasi, kadran: TesbihSayfasi }[tasarim] ?? NamazSayfasi
+  const AnaEkran = { yol: YolAnaEkran, vitray: VitrayAnaEkran, kadran: KadranAnaEkran }[tasarim]
+  const ListeSayfasi = { yol: YolListe, vitray: VitrayListe, kadran: TesbihSayfasi }[tasarim]
   // view: { tip: 'ana' } | { tip: 'liste', id } | { tip: 'dua', id, listeId }
   const [view, setView] = useState(ANA)
   const dokunus = useRef(null)
@@ -80,7 +80,7 @@ export default function App() {
           <LearningMode
             key={view.id}
             dua={dua}
-            temaId={view.listeId}
+            temaId={tasarim === 'kadran' ? view.listeId : tasarim}
             bilinen={bilinenMi(view.id)}
             onBilinen={(deger) => ayarla(view.id, deger)}
             onGeri={geri}
@@ -95,7 +95,7 @@ export default function App() {
             onDegistir={degistir}
             onAc={(id) => git({ tip: 'dua', id, listeId: liste.id })}
             onGeri={geri}
-            vakitler={{ bugun: v.bugun, cuma: v.cuma }}
+            vakitler={{ simdi: v.simdi, bugun: v.bugun, cuma: v.cuma }}
           />
         ) : (
           <AnaEkran
