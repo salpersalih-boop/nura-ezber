@@ -37,15 +37,13 @@ export default function EzanSaatleri({ simdi, bugun, hata, cuma, onTekrar }) {
   const sonrakiSaat = bugun ? bugun[sv.k] : '--:--'
 
   return (
-    <div className="relative shrink-0">
+    <div className="shrink-0">
       <button
         type="button"
         onClick={() => setAcik((a) => !a)}
         aria-expanded={acik}
         aria-label="Ankara ezan vakitleri"
-        className={`relative rounded-2xl border px-3 py-2 text-right transition active:scale-[0.97] ${
-          cuma ? 'border-amber-400/50 bg-amber-400/10' : 'border-slate-700/60 bg-slate-800/70'
-        }`}
+        className="block px-3 py-2 max-[359px]:px-2 text-right transition active:scale-[0.97]"
       >
         {cuma && (
           <span className="absolute -left-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-neutral-950 shadow">

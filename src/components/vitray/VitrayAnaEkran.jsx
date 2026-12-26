@@ -1,3 +1,4 @@
+import ModDugmesi from '../ModDugmesi'
 import ProfilDugmesi from '../ProfilDugmesi'
 import VakitIzgara from '../VakitIzgara'
 import { kisaAd, ozetle, rastgele } from '../../lib/ilerleme'
@@ -5,7 +6,7 @@ import { GulPencere, RENK, camlar } from './Vitray'
 
 const STIL = { kutu: 'rounded-t-xl rounded-b', aktif: 'bg-[#ffb020] text-[#241500]', pasif: 'bg-(--v-kutu) text-(--v-yazi)' }
 
-export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil }) {
+export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil, onMod, karanlik }) {
   const o = ozetle({ namazlar, gruplar, detay, bilinenMi, vakitler })
   const g = camlar({ namazlar, gruplar, detay })
   const bitti = o.bilinen === o.toplam
@@ -15,8 +16,11 @@ export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenM
     <div className="relative">
       <header className="-mt-1 flex items-center gap-3 text-[15px] font-semibold text-(--v-soluk)">
         <h1 className="text-xl font-bold text-(--v-yazi)">Nura</h1>
-        <p className="ml-auto text-right">{o.cuma ? 'Ankara, hayırlı cumalar' : `Ankara, ${o.tarih}`}</p>
-        <ProfilDugmesi onClick={onProfil} className="bg-(--v-kutu) text-(--v-yazi)" />
+        <p className="ml-auto text-right leading-tight">{o.cuma ? 'Ankara, hayırlı cumalar' : `Ankara, ${o.tarih}`}</p>
+        <div className="flex shrink-0 rounded-full bg-(--v-kutu) px-0.5 text-(--v-yazi)">
+          <ModDugmesi karanlik={karanlik} onMod={onMod} />
+          <ProfilDugmesi onClick={onProfil} />
+        </div>
       </header>
 
       <div className="-mx-5">

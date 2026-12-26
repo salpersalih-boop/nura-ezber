@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ModDugmesi from '../ModDugmesi'
 import ProfilDugmesi from '../ProfilDugmesi'
 import VakitIzgara from '../VakitIzgara'
 import useHava from '../../hooks/useHava'
@@ -9,7 +10,7 @@ import YolSahne, { VarisSahne } from './YolSahne'
 
 const STIL = { kutu: 'rounded-xl', aktif: 'bg-[#ffd25c] text-[#123f38]', pasif: 'bg-(--y-kutu) text-(--y-yazi)' }
 
-export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil, havaAcik, karanlik }) {
+export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil, onMod, havaAcik, karanlik }) {
   const hava = useHava(havaAcik)
   const [yoluGez, setYoluGez] = useState(false)
   const o = ozetle({ namazlar, gruplar, detay, bilinenMi, vakitler })
@@ -23,9 +24,12 @@ export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, 
     <div className="-mx-5 -mb-12 -mt-6 flex min-h-dvh flex-col">
       <div className="relative">
         {varis ? <VarisSahne g={g} /> : <YolSahne g={g} hava={hava?.tur} adim={o.bilinen} toplam={o.toplam} />}
-        <ProfilDugmesi onClick={onProfil} className="absolute right-4 top-5 z-10 bg-(--y-panel) text-(--y-yazi) shadow-[0_2px_8px_rgb(10_16_56/0.3)]" />
-        <header className={`absolute inset-x-5 top-6 text-white [text-shadow:0_1px_8px_rgb(10_16_56/0.45)] ${varis ? 'text-center' : ''}`}>
-          <h1 className="text-[1.7rem] font-bold leading-tight">{varis ? "Mekke'ye vardın" : (o.baslik ?? 'Nura')}</h1>
+        <div className="absolute right-4 top-5 z-10 flex rounded-full bg-(--y-panel) px-0.5 text-(--y-yazi) shadow-[0_2px_8px_rgb(10_16_56/0.3)]">
+          <ModDugmesi karanlik={karanlik} onMod={onMod} />
+          <ProfilDugmesi onClick={onProfil} />
+        </div>
+        <header className={`absolute inset-x-5 top-6 text-white [text-shadow:0_1px_8px_rgb(10_16_56/0.45)] ${varis ? 'pt-12 text-center' : 'pr-32'}`}>
+          <h1 className="whitespace-nowrap text-[min(1.7rem,5.8vw)] font-bold leading-tight">{varis ? "Mekke'ye vardın" : (o.baslik ?? 'Nura')}</h1>
           <p className="text-[15px] font-semibold leading-snug">
             {varis ? `${o.toplam} duanın hepsi ezberinde` : `Ankara${hava ? `, ${hava.yazi}` : ''}`}
           </p>
