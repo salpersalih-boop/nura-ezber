@@ -63,11 +63,11 @@ export default function TesbihSayfasi({ liste, detay, bilinenMi, onDegistir, onA
             <svg viewBox="0 0 80 80" className="-rotate-90" aria-hidden="true">
               <defs>
                 <linearGradient id="t-yay" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#5eead4" />
-                  <stop offset="1" stopColor="#e879f9" />
+                  <stop offset="0" stopColor="var(--k-1)" />
+                  <stop offset="1" stopColor="var(--k-3)" />
                 </linearGradient>
               </defs>
-              <circle cx="40" cy="40" r="34" fill="none" strokeWidth="7" stroke="rgb(255 255 255 / 0.1)" />
+              <circle cx="40" cy="40" r="34" fill="none" strokeWidth="7" stroke="color-mix(in srgb, var(--color-white) 10%, transparent)" />
               <circle
                 cx="40"
                 cy="40"
@@ -133,7 +133,7 @@ export default function TesbihSayfasi({ liste, detay, bilinenMi, onDegistir, onA
                     key={`${id}-${b}`}
                     className={`k-pop flex h-10 w-10 items-center justify-center rounded-full text-sm font-extrabold tabular-nums shadow-lg transition ${
                       b
-                        ? 'bg-linear-to-br from-teal-300 via-indigo-300 to-fuchsia-300 text-slate-900 shadow-teal-500/30'
+                        ? 'bg-linear-to-br from-tane-1 via-tane-2 to-tane-3 text-neutral-950 shadow-teal-500/30'
                         : sira
                           ? 'k-parla border-2 border-teal-300 bg-slate-900 text-teal-200'
                           : 'border border-white/15 bg-slate-800 text-slate-400 hover:border-teal-300/60'
@@ -152,7 +152,7 @@ export default function TesbihSayfasi({ liste, detay, bilinenMi, onDegistir, onA
                   type="button"
                   onClick={() => onAc(id)}
                   className={`flex min-w-0 flex-1 items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left backdrop-blur-md transition active:scale-[0.99] ${
-                    sira ? 'border-teal-300/40 bg-teal-300/[0.08] hover:bg-teal-300/[0.12]' : 'border-white/10 bg-white/[0.04] hover:bg-white/[0.08]'
+                    sira ? 'border-teal-300/40 bg-teal-300/[0.08] hover:bg-teal-300/[0.12]' : 'border-white/10 bg-(--k-kart) hover:bg-white/[0.08]'
                   }`}
                 >
                   <span className="min-w-0">
@@ -168,7 +168,7 @@ export default function TesbihSayfasi({ liste, detay, bilinenMi, onDegistir, onA
             )
           })}
           <li className="relative flex py-2 pl-[0.95rem]" aria-hidden="true">
-            <span className="h-6 w-6 rotate-45 rounded-md bg-linear-to-br from-teal-300 to-fuchsia-400 opacity-80" />
+            <span className="h-6 w-6 rotate-45 rounded-md bg-linear-to-br from-tane-1 to-fuchsia-400 opacity-80" />
           </li>
         </ol>
       </div>

@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#d5f2e8" />
+    <script>
+      try {
+        var k = document.documentElement.dataset
+        var t = localStorage.getItem('namaz-pratik:tasarim')
+        var m = (JSON.parse(localStorage.getItem('namaz-pratik:ayarlar:v1')) || {}).mod
+        k.tema = t === 'vitray' || t === 'kadran' ? t : 'yol'
+        k.mod = m === 'aydinlik' || m === 'karanlik' ? m : matchMedia('(prefers-color-scheme: dark)').matches ? 'karanlik' : 'aydinlik'
+      } catch (e) {}
+    </script>
     <title>Nura · Namaz Pratik</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

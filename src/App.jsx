@@ -7,11 +7,14 @@ import VitrayListe from './components/vitray/VitrayListe'
 import LearningMode from './components/LearningMode'
 import useChecklist from './hooks/useChecklist'
 import useVakitler from './hooks/useVakitler'
-import useTasarim from './hooks/useTasarim'
+import useTasarim, { useRenkler } from './hooks/useTasarim'
 import KadranAnaEkran from './components/kadran/KadranAnaEkran'
 import TesbihSayfasi from './components/kadran/TesbihSayfasi'
 import Aurora from './components/kadran/Aurora'
+import Profil from './components/Profil'
+import useAyarlar, { useKaranlik } from './hooks/useAyarlar'
 import useSeri from './hooks/useSeri'
+import { say } from './lib/ilerleme'
 
 const ANA = { tip: 'ana' }
 const LISTELER = [...data.namazlar, ...(data.gruplar ?? [])]
@@ -30,9 +33,12 @@ export default function App() {
   }
   const v = useVakitler()
   const [tasarim, setTasarim] = useTasarim()
+  const [ayarlar, onAyar] = useAyarlar()
+  const karanlik = useKaranlik(ayarlar.mod)
+  useRenkler(tasarim, karanlik)
   const AnaEkran = { yol: YolAnaEkran, vitray: VitrayAnaEkran, kadran: KadranAnaEkran }[tasarim]
   const ListeSayfasi = { yol: YolListe, vitray: VitrayListe, kadran: TesbihSayfasi }[tasarim]
-  // view: { tip: 'ana' } | { tip: 'liste', id } | { tip: 'dua', id, listeId }
+  // view: { tip: 'ana' } | { tip: 'liste', id } | { tip: 'dua', id, listeId } | { tip: 'profil' }
   const [view, setView] = useState(ANA)
   const dokunus = useRef(null)
 
@@ -68,6 +74,7 @@ export default function App() {
   }
 
   const liste = view.tip === 'liste' ? LISTELER.find((l) => l.id === view.id) : null
+  const tumIdler = [...new Set(LISTELER.flatMap((l) => l.okuma_sirasi))].filter((id) => data.dualar_detay[id])
   const dua = view.tip === 'dua' ? data.dualar_detay[view.id] : null
 
   return (
@@ -84,9 +91,24 @@ export default function App() {
             bilinen={bilinenMi(view.id)}
             onBilinen={(deger) => ayarla(view.id, deger)}
             onGeri={geri}
+            mealAcik={ayarlar.meal}
           />
           </div>
           </>
+        ) : view.tip === 'profil' ? (
+          <Profil
+            ozet={{
+              bilinen: tumIdler.filter(bilinenMi).length,
+              toplam: tumIdler.length,
+              vakit: data.namazlar.filter((n) => !say(n, data.dualar_detay, bilinenMi).ilkEksik).length,
+            }}
+            seri={seri.seri}
+            ayarlar={ayarlar}
+            onAyar={onAyar}
+            tasarim={tasarim}
+            onTasarimSec={setTasarim}
+            onGeri={geri}
+          />
         ) : liste ? (
           <ListeSayfasi
             liste={liste}
@@ -96,6 +118,8 @@ export default function App() {
             onAc={(id) => git({ tip: 'dua', id, listeId: liste.id })}
             onGeri={geri}
             vakitler={{ simdi: v.simdi, bugun: v.bugun, cuma: v.cuma }}
+            havaAcik={ayarlar.hava}
+            karanlik={karanlik}
           />
         ) : (
           <AnaEkran
@@ -107,11 +131,9 @@ export default function App() {
             onDuaAc={(id, listeId) => git({ tip: 'dua', id, listeId })}
             seri={seri}
             vakitler={{ simdi: v.simdi, bugun: v.bugun, hata: v.hata, cuma: v.cuma, onTekrar: v.tekrarDene }}
-            tasarim={tasarim}
-            onTasarimSec={(t) => {
-              setTasarim(t)
-              window.scrollTo({ top: 0 })
-            }}
+            onProfil={() => git({ tip: 'profil' })}
+            havaAcik={ayarlar.hava}
+            karanlik={karanlik}
           />
         )}
       </main>

@@ -29,7 +29,20 @@ const araKarisim = (a, b, k) => ({
   gunduz: a.gunduz + (b.gunduz - a.gunduz) * k,
 })
 
-export function gokyuzu(su, t, hava) {
+// Karanlık modda sahne aynı saati ve havayı gösterir, yalnızca ışığı kısılır
+const kis = (g) => ({
+  ...g,
+  gok: g.gok.map((r, i) => karis(r, ['#0b1030', '#141a40', '#232a5c'][i], 0.5)),
+  ton: karis(g.ton, '#59629c', 0.5),
+  bulut: g.bulut && karis(g.bulut, '#1a2140', 0.45),
+})
+
+export function gokyuzu(su, t, hava, karanlik = false) {
+  const g = hesapla(su, t, hava)
+  return karanlik && g.gunduz > 0.2 ? kis(g) : g
+}
+
+function hesapla(su, t, hava) {
   const duraklar = [
     [t.imsak - 20, GECE],
     [t.imsak + 25, SEHER],

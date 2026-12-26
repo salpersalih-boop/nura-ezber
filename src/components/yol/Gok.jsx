@@ -38,8 +38,8 @@ export function Gok({ g, hava, boy = 300 }) {
       )}
       {g.ay && (
         <>
-          <circle cx="334" cy="106" r="44" fill="#fff3cc" opacity="0.1" />
-          <path d="M342 82a25 25 0 1 0 14 40 21 21 0 0 1-14-40z" fill="#fff3cc" />
+          <circle cx="318" cy="132" r="44" fill="#fff3cc" opacity="0.1" />
+          <path d="M326 108a25 25 0 1 0 14 40 21 21 0 0 1-14-40z" fill="#fff3cc" />
         </>
       )}
       {kapali ? (

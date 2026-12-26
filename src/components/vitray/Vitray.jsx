@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react'
 import Tus from '../Tus'
 
 export const RENK = {
-  ortak: { ad: 'Her namazda', ana: '#FFB020', acik: '#FFE59A', koyu: '#FF8A00', sonuk: '#4A3212' },
-  sure: { ad: 'Sureler', ana: '#19C2AE', acik: '#A8FFE9', koyu: '#00907F', sonuk: '#0E3B40' },
-  sonra: { ad: 'Namaz sonrası', ana: '#4D8DFF', acik: '#B9DCFF', koyu: '#1C4FE0', sonuk: '#1A2A58' },
-  kunut: { ad: 'Kunut', ana: '#F0508F', acik: '#FFC1DC', koyu: '#C41762', sonuk: '#4A1A38' },
+  ortak: { ad: 'Her namazda', ana: '#FFB020', acik: '#FFE59A', koyu: '#FF8A00', sonuk: 'var(--v-ortak)' },
+  sure: { ad: 'Sureler', ana: '#19C2AE', acik: '#A8FFE9', koyu: '#00907F', sonuk: 'var(--v-sure)' },
+  sonra: { ad: 'Namaz sonrası', ana: '#4D8DFF', acik: '#B9DCFF', koyu: '#1C4FE0', sonuk: 'var(--v-sonra)' },
+  kunut: { ad: 'Kunut', ana: '#F0508F', acik: '#FFC1DC', koyu: '#C41762', sonuk: 'var(--v-kunut)' },
 }
 
 export function camlar({ namazlar, gruplar, detay }) {
@@ -61,7 +61,7 @@ export function GulPencere({ gruplar, detay, bilinenMi, onDuaAc, children }) {
       <defs>
         <filter id="v-par" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" /></filter>
         <filter id="v-yer" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30" /></filter>
-        <linearGradient id="v-tas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5A5480" /><stop offset="1" stopColor="#2C2948" /></linearGradient>
+        <linearGradient id="v-tas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--v-tas1)" /><stop offset="1" stopColor="var(--v-tas2)" /></linearGradient>
         <clipPath id="v-kes"><path d={CERCEVE} /></clipPath>
         {Object.entries(RENK).map(([k, r]) => (
           <radialGradient key={k} id={`v-${k}`} gradientUnits="userSpaceOnUse" cx={CX} cy={CY} r="158">
@@ -73,12 +73,12 @@ export function GulPencere({ gruplar, detay, bilinenMi, onDuaAc, children }) {
       </defs>
       <g transform="translate(0 560) scale(1 0.7) translate(0 -226)" filter="url(#v-yer)" opacity="0.4" pointerEvents="none">{isik}</g>
       <path d={CERCEVE} fill="none" stroke="url(#v-tas)" strokeWidth="24" />
-      <path d={CERCEVE} fill="#141A3D" />
+      <path d={CERCEVE} fill="var(--v-dip)" />
       <g clipPath="url(#v-kes)">
         {BAKLAVA.map(([x, y, t], i) => (
-          <path key={i} d={`M${x} ${y - 19}l${W / 8} 19-${W / 8} 19-${W / 8}-19z`} fill={t ? '#1B2350' : '#232C62'} stroke="#07070F" strokeWidth="2.5" />
+          <path key={i} d={`M${x} ${y - 19}l${W / 8} 19-${W / 8} 19-${W / 8}-19z`} fill={t ? 'var(--v-bak2)' : 'var(--v-bak1)'} stroke="#07070F" strokeWidth="2.5" />
         ))}
-        <circle cx={CX} cy={CY} r="160" fill="#07070F" />
+        <circle cx={CX} cy={CY} r="160" fill="var(--v-daire)" />
         <g filter="url(#v-par)" opacity="0.75" pointerEvents="none">{isik}</g>
         {parca.map(({ id, k, d }) => {
           const b = bilinenMi(id)

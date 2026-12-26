@@ -9,10 +9,10 @@ import { gokyuzu } from './renkler'
 const ARA = 52
 const UST = 300
 
-export default function YolListe({ liste, detay, bilinenMi, onDegistir, onAc, onGeri, vakitler }) {
-  const hava = useHava()
+export default function YolListe({ liste, detay, bilinenMi, onDegistir, onAc, onGeri, vakitler, havaAcik, karanlik }) {
+  const hava = useHava(havaAcik)
   const simdi = vakitler?.simdi ?? new Date()
-  const g = gokyuzu(simdi.getHours() * 60 + simdi.getMinutes(), dakikalar(vakitler?.bugun), hava?.tur)
+  const g = gokyuzu(simdi.getHours() * 60 + simdi.getMinutes(), dakikalar(vakitler?.bugun), hava?.tur, karanlik)
   const s = say(liste, detay, bilinenMi)
   const cuma = Boolean(vakitler?.cuma)
   const namaz = Boolean(SAAT[liste.id]) || liste.id === 'vitir'
@@ -57,7 +57,7 @@ export default function YolListe({ liste, detay, bilinenMi, onDegistir, onAc, on
   return (
     <div className="-mx-5 -mb-12 -mt-6" ref={kok}>
       <div className="sticky top-0 z-20 px-3 pt-3">
-        <div className="flex items-center gap-1 rounded-2xl bg-white py-1 pl-1 pr-4 text-[#123f38] shadow-[0_3px_12px_rgb(18_63_56/0.25)]">
+        <div className="flex items-center gap-1 rounded-2xl bg-(--y-panel) py-1 pl-1 pr-4 text-(--y-yazi) shadow-[0_3px_12px_rgb(18_63_56/0.25)]">
           <button type="button" onClick={onGeri} aria-label="Geri" className="flex h-11 w-11 shrink-0 items-center justify-center">
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 5l-5 5 5 5" />
@@ -101,8 +101,8 @@ export default function YolListe({ liste, detay, bilinenMi, onDegistir, onAc, on
             <g key={id} data-siradaki={sira ? '' : undefined}>
               <Tus onClick={() => onAc(id)} etiket={`${detay[id].ad} çalış`}>
                 <rect x={lx - 4} y={y - 24} width={w + 8} height="48" fill="transparent" />
-                <rect x={lx} y={y - (sira ? 16 : 14)} width={w} height={sira ? 32 : 28} rx={sira ? 16 : 14} fill={sira ? '#D42A5F' : '#fff'} />
-                <text x={lx + w / 2} y={y + (sira ? 6 : 5)} textAnchor="middle" fontSize={sira ? 17 : 15} fontWeight="600" fill={sira ? '#fff' : '#1D3F33'}>
+                <rect x={lx} y={y - (sira ? 16 : 14)} width={w} height={sira ? 32 : 28} rx={sira ? 16 : 14} fill={sira ? '#D42A5F' : 'var(--y-panel)'} />
+                <text x={lx + w / 2} y={y + (sira ? 6 : 5)} textAnchor="middle" fontSize={sira ? 17 : 15} fontWeight="600" fill={sira ? '#fff' : 'var(--y-yazi)'}>
                   {ad}
                 </text>
               </Tus>

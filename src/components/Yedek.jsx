@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import data from '../data.json'
+import { AYAR_ANAHTARI, ayarDenetle } from '../hooks/useAyarlar'
 
 // Ezber ilerlemesini dosyaya kaydeder ve dosyadan geri yükler.
 const EZBER = 'namaz-pratik:ezber:v2'
@@ -45,7 +46,7 @@ function coz(metin) {
       ([gun, n]) => /^\d{4}-\d{2}-\d{2}$/.test(gun) && Number.isInteger(n) && n > 0,
     ),
   )
-  return { ezber, seri, tasarim: typeof ham.tasarim === 'string' ? ham.tasarim : null, tarih: ham.tarih }
+  return { ezber, seri, tasarim: typeof ham.tasarim === 'string' ? ham.tasarim : null, ayarlar: nesneMi(ham.ayarlar) ? ayarDenetle(ham.ayarlar) : null, tarih: ham.tarih }
 }
 
 const tarihYaz = (t) => {
@@ -64,7 +65,7 @@ export default function Yedek() {
     const simdi = new Date()
     const ezber = okuJson(EZBER)
     const icerik = JSON.stringify(
-      { uygulama: 'nura-ezber', surum: 1, tarih: simdi.toISOString(), ezber, seri: okuJson(SERI), tasarim: okuYazi(TASARIM) },
+      { uygulama: 'nura-ezber', surum: 1, tarih: simdi.toISOString(), ezber, seri: okuJson(SERI), tasarim: okuYazi(TASARIM), ayarlar: okuJson(AYAR_ANAHTARI) },
       null,
       2,
     )
@@ -118,6 +119,7 @@ export default function Yedek() {
     try {
       localStorage.setItem(EZBER, JSON.stringify(bekleyen.ezber))
       localStorage.setItem(SERI, JSON.stringify(bekleyen.seri))
+      if (bekleyen.ayarlar) localStorage.setItem(AYAR_ANAHTARI, JSON.stringify(bekleyen.ayarlar))
       if (bekleyen.tasarim) localStorage.setItem(TASARIM, bekleyen.tasarim)
     } catch {
       setBekleyen(null)
@@ -130,9 +132,8 @@ export default function Yedek() {
   const dugme = 'min-h-11 rounded-xl px-3 py-2 text-sm font-semibold transition'
 
   return (
-    <section aria-label="Yedek" className="mt-5">
-      <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-widest text-slate-400">Yedek</p>
-      <div className="rounded-2xl bg-slate-800/80 p-3 ring-1 ring-white/5">
+    <section aria-label="Yedek">
+      <div>
         {bekleyen ? (
           <div role="alert">
             <p className="text-sm text-slate-200">
@@ -159,7 +160,7 @@ export default function Yedek() {
                 Yedekten yükle
               </button>
             </div>
-            <p role="status" className={`mt-2 text-center text-xs ${mesaj?.hata ? 'font-semibold text-uyari' : 'text-slate-400'}`}>
+            <p role="status" className={`mt-2 text-center text-sm ${mesaj?.hata ? 'font-semibold text-uyari' : 'text-slate-400'}`}>
               {mesaj?.metin ?? (tarihYaz(sonYedek) ? `Son yedek: ${tarihYaz(sonYedek)}` : 'Henüz yedek almadın.')}
             </p>
           </>
