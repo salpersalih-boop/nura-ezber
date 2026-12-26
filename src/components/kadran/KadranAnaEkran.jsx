@@ -1,5 +1,6 @@
 import Ikon from '../Ikon'
 import EzanSaatleri from '../EzanSaatleri'
+import ModDugmesi from '../ModDugmesi'
 import ProfilDugmesi from '../ProfilDugmesi'
 import Aurora from './Aurora'
 import { temaAl } from '../../tema'
@@ -259,7 +260,7 @@ function Satir({ id, ad, ikon, saat, s, aktif, gecti, gecikme, onAc, rozet }) {
   )
 }
 
-export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil }) {
+export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil, onMod, karanlik }) {
   const tumIdler = [...new Set([...namazlar, ...gruplar].flatMap((n) => n.okuma_sirasi))].filter((id) => detay[id])
   const toplam = tumIdler.filter(bilinenMi).length
   const genel = tumIdler.length ? Math.round((toplam / tumIdler.length) * 100) : 0
@@ -287,16 +288,21 @@ export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenM
     <div className="relative">
       <Aurora />
       <div className="relative space-y-6">
-        <header className="k-yukari flex items-start justify-between gap-3">
+        <header className="k-yukari relative z-30 flex items-start justify-between gap-3 max-[359px]:gap-2">
           <div>
             <p className="text-sm font-medium text-slate-400">{saatSelami}</p>
-            <h1 className="bg-linear-to-r from-teal-200 via-indigo-200 to-fuchsia-200 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent">
+            <h1 className="bg-linear-to-r from-teal-200 via-indigo-200 to-fuchsia-200 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent max-[359px]:text-3xl">
               Nura
             </h1>
           </div>
-          <div className="flex items-center gap-2">
+          {/* Üçü bir arada: konum ve saat, renk modu, profil */}
+          <div className={`relative z-20 flex items-center rounded-3xl border ${cumaVakti ? 'border-amber-400/50 bg-amber-400/10' : 'border-slate-700/60 bg-slate-800/70'}`}>
             {vakitler && <EzanSaatleri {...vakitler} />}
-            <ProfilDugmesi onClick={onProfil} className="border border-slate-700/60 bg-slate-800/70 text-slate-200" />
+            <span className="h-9 w-px bg-slate-500/30" aria-hidden="true" />
+            <div className="flex px-0.5 text-slate-200">
+              <ModDugmesi karanlik={karanlik} onMod={onMod} className="-mr-1 max-[359px]:mr-0 max-[359px]:px-1 max-[359px]:[&>svg]:h-5" />
+              <ProfilDugmesi onClick={onProfil} className="max-[359px]:w-8" />
+            </div>
           </div>
         </header>
 

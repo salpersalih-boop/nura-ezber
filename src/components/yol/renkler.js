@@ -62,7 +62,7 @@ function hesapla(su, t, hava) {
   }
   // Güneş doğudan (sağ) batıya (sol) yay çizer; gece ay sabit durur
   const p = (su - t.gunes) / (t.aksam - t.gunes)
-  const gunes = p > -0.03 && p < 1.03 ? { x: 345 - 285 * Math.max(0, p) ** 1.8, y: 214 - 112 * Math.sin(Math.PI * Math.min(1, Math.max(0, p)) ** 0.8) } : null
+  const gunes = p > -0.03 && p < 1.03 ? { x: 345 - 285 * Math.max(0, p) ** 1.8, y: 214 - 90 * Math.sin(Math.PI * Math.min(1, Math.max(0, p)) ** 0.8) } : null
 
   const k = KAPALI[hava]
   if (!k) return { ...g, gunes, ay: !gunes && g.yildiz > 0.45 }

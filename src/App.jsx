@@ -132,6 +132,7 @@ export default function App() {
             seri={seri}
             vakitler={{ simdi: v.simdi, bugun: v.bugun, hata: v.hata, cuma: v.cuma, onTekrar: v.tekrarDene }}
             onProfil={() => git({ tip: 'profil' })}
+            onMod={(m) => onAyar('mod', m)}
             havaAcik={ayarlar.hava}
             karanlik={karanlik}
           />
