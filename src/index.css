@@ -7,15 +7,34 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
   --color-uyari: #fda4af;
+  --color-tane-1: oklch(85.5% 0.138 181.071);
+  --color-tane-2: oklch(78.5% 0.115 274.713);
+  --color-tane-3: oklch(83.3% 0.145 321.434);
 }
 
-/* 3. görünüm karanlık. 1. ve 2. görünüm aynı bileşenleri kendi renkleriyle kullanır. */
+/* Her görünümün karanlık ve aydınlık renkleri. Bileşenler ortak, yalnızca bu değerler değişir. */
 :root {
   color-scheme: dark;
+  /* kadran çizimi */
+  --k-1: #5eead4;
+  --k-2: #818cf8;
+  --k-3: #e879f9;
+  --k-gece: #a5b4fc;
+  --k-ay: #e0e7ff;
+  --k-gunes: #fbbf24;
+  --k-kart: rgb(255 255 255 / 0.04);
+  --k-kart-aktif: rgb(255 255 255 / 0.08);
+  --k-parlak: rgb(255 255 255 / 0.1);
 }
+html[data-mod="aydinlik"] { color-scheme: light; --color-uyari: #a3123f; }
+
+/* 1. Mekke yolu */
 html[data-tema="yol"] {
-  color-scheme: light;
   --font-sans: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --y-panel: #ffffff;
+  --y-kutu: #e4f3ec;
+  --y-yazi: #123f38;
+  --y-metin: #07604c;
   --color-slate-900: #d5f2e8;
   --color-slate-800: #ffffff;
   --color-slate-700: #c3e4d8;
@@ -26,11 +45,45 @@ html[data-tema="yol"] {
   --color-slate-200: #123f38;
   --color-slate-100: #123f38;
   --color-slate-50: #0c2f2a;
-  --color-uyari: #a3123f;
 }
-html[data-tema="yol"] body { font-weight: 500; }
+html[data-tema="yol"][data-mod="karanlik"] {
+  --y-panel: #12302c;
+  --y-kutu: #1e4640;
+  --y-yazi: #e8f7f1;
+  --y-metin: #8ee3c4;
+  --color-slate-900: #0c2421;
+  --color-slate-800: #173a35;
+  --color-slate-700: #25534c;
+  --color-slate-600: #33685f;
+  --color-slate-500: #a3cbc0;
+  --color-slate-400: #b3d6cb;
+  --color-slate-300: #8ee3c4;
+  --color-slate-200: #e8f7f1;
+  --color-slate-100: #e8f7f1;
+  --color-slate-50: #f6fffb;
+}
+
+/* 2. Vitray */
 html[data-tema="vitray"] {
   --font-sans: "Urbanist", system-ui, sans-serif;
+  --v-yazi: #f4f3ff;
+  --v-soluk: #c9cbea;
+  --v-kutu: #2b2850;
+  --v-altin: #ffd36e;
+  --v-tas1: #5a5480;
+  --v-tas2: #2c2948;
+  --v-dip: #141a3d;
+  --v-daire: #07070f;
+  --v-bak1: #232c62;
+  --v-bak2: #1b2350;
+  --v-ortak: #4a3212;
+  --v-sure: #0e3b40;
+  --v-sonra: #1a2a58;
+  --v-kunut: #4a1a38;
+  --v-bos: #22264a;
+  --v-sira: #3b3a4e;
+  --v-bosyazi: #c9cbea;
+  --v-sirayazi: #ffe08a;
   --color-slate-900: #17152b;
   --color-slate-800: #26234a;
   --color-slate-700: #3a3668;
@@ -41,7 +94,74 @@ html[data-tema="vitray"] {
   --color-slate-200: #f4f3ff;
   --color-slate-100: #f4f3ff;
 }
-html[data-tema="vitray"] body { font-weight: 500; }
+html[data-tema="vitray"][data-mod="aydinlik"] {
+  --v-yazi: #231f45;
+  --v-soluk: #524d7c;
+  --v-kutu: #ffffff;
+  --v-altin: #7a4a00;
+  --v-tas1: #d9d4ea;
+  --v-tas2: #a9a2c9;
+  --v-dip: #c9d3f2;
+  --v-daire: #aebcea;
+  --v-bak1: #dbe2f8;
+  --v-bak2: #c3cef0;
+  --v-ortak: #efe3c6;
+  --v-sure: #cfe6e3;
+  --v-sonra: #d0dcf5;
+  --v-kunut: #f2d3e0;
+  --v-bos: #dfe2f3;
+  --v-sira: #fff1c4;
+  --v-bosyazi: #45406e;
+  --v-sirayazi: #6b4300;
+  --color-slate-900: #eceaf6;
+  --color-slate-800: #ffffff;
+  --color-slate-700: #dcd8ee;
+  --color-slate-600: #c4bfe0;
+  --color-slate-500: #5d588a;
+  --color-slate-400: #524d7c;
+  --color-slate-300: #7a4a00;
+  --color-slate-200: #231f45;
+  --color-slate-100: #231f45;
+  --color-slate-50: #17132f;
+}
+html[data-tema="yol"] body, html[data-tema="vitray"] body { font-weight: 500; }
+
+/* 3. Kadran (karanlık hali Tailwind'in kendi renkleri) */
+html[data-tema="kadran"][data-mod="aydinlik"] {
+  --k-1: #0d9488;
+  --k-2: #6366f1;
+  --k-3: #c026d3;
+  --k-gece: #6366f1;
+  --k-ay: #6366f1;
+  --k-gunes: #f59e0b;
+  --k-kart: rgb(255 255 255 / 0.7);
+  --k-kart-aktif: rgb(255 255 255 / 0.95);
+  --k-parlak: rgb(255 255 255 / 0.85);
+  --color-white: #1e293b;
+  --color-slate-900: #eef2f9;
+  --color-slate-800: #ffffff;
+  --color-slate-700: #dbe3ef;
+  --color-slate-600: #8492a8;
+  --color-slate-500: #56657b;
+  --color-slate-400: #4e5c72;
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+  --color-slate-50: #020617;
+  --color-teal-100: #115e59;
+  --color-teal-200: #0f766e;
+  --color-teal-300: #0f766e;
+  --color-indigo-200: #4338ca;
+  --color-indigo-300: #4f46e5;
+  --color-fuchsia-200: #a21caf;
+  --color-emerald-300: #047857;
+  --color-amber-300: #92400e;
+  --color-orange-300: #b23a08;
+  --color-sky-300: #0369a1;
+  --color-rose-300: #be123c;
+  --color-violet-300: #6d28d9;
+  --color-cyan-300: #0e7490;
+}
 
 .svg-tus { cursor: pointer; outline: none; }
 .svg-tus:focus-visible { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #2563eb); }
@@ -131,6 +251,12 @@ body {
   to { opacity: 1; filter: none; }
 }
 .v-yak { animation: v-yak 1.8s ease-out 0.3s both; }
+
+/* Profilden hareketler kapatılınca */
+html[data-hareket="kapali"] *, html[data-hareket="kapali"] *::before, html[data-hareket="kapali"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .y-yagmur, .y-kar, .y-bulut, .v-yak { animation: none; }

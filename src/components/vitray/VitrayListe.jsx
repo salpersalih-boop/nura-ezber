@@ -59,7 +59,7 @@ export default function VitrayListe({ liste, detay, bilinenMi, onDegistir, onAc,
         </button>
         <h1 className="min-w-0 flex-1 text-xl font-bold leading-tight">
           {listeAdi(liste, vakitler?.cuma)}
-          {saat && <span className="ml-2 text-base font-semibold tabular-nums text-[#c9cbea]">{saat}</span>}
+          {saat && <span className="ml-2 text-base font-semibold tabular-nums text-(--v-soluk)">{saat}</span>}
         </h1>
         <p className="shrink-0 text-[15px] font-semibold">{s.bilinen === s.toplam ? 'Hepsi yanıyor' : `${s.bilinen} cam yanıyor, ${s.toplam - s.bilinen} kaldı`}</p>
       </div>
@@ -67,7 +67,7 @@ export default function VitrayListe({ liste, detay, bilinenMi, onDegistir, onAc,
       <svg viewBox={`0 14 390 ${alt + 10}`} className="-mx-5 block w-[calc(100%+2.5rem)] max-w-none">
         <defs>
           <filter id="l-par" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" /></filter>
-          <linearGradient id="l-tas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5A5480" /><stop offset="1" stopColor="#2C2948" /></linearGradient>
+          <linearGradient id="l-tas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--v-tas1)" /><stop offset="1" stopColor="var(--v-tas2)" /></linearGradient>
           <clipPath id="l-kes"><path d={cerceve} /></clipPath>
           {CAM.map(([a, b], i) => (
             <linearGradient key={i} id={`l-${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient>
@@ -79,11 +79,11 @@ export default function VitrayListe({ liste, detay, bilinenMi, onDegistir, onAc,
             const b = bilinenMi(id)
             const simdiki = id === s.ilkEksik
             const satir = satirla(kisaAd(id, detay), adet)
-            const yazi = b ? '#1A1030' : simdiki ? '#FFE08A' : '#C9CBEA'
+            const yazi = b ? '#1A1030' : simdiki ? 'var(--v-sirayazi)' : 'var(--v-bosyazi)'
             return (
               <g key={id}>
                 <Tus onClick={() => onAc(id)} etiket={`${detay[id].ad} çalış`}>
-                  <path d={d} fill={simdiki ? '#3B3A4E' : '#22264A'} />
+                  <path d={d} fill={simdiki ? 'var(--v-sira)' : 'var(--v-bos)'} />
                   {b && <path d={d} fill={`url(#l-${renk})`} className={yeni.has(id) ? 'v-yak' : ''} />}
                   <path d={d} fill="none" stroke="#07070F" strokeWidth="5" strokeLinejoin="round" />
                   {satir.map((t, n) => (
@@ -117,7 +117,7 @@ export default function VitrayListe({ liste, detay, bilinenMi, onDegistir, onAc,
         </g>
         <path d={cerceve} fill="none" stroke="#07070F" strokeWidth="4" pointerEvents="none" />
       </svg>
-      <p className="mt-4 text-center text-[15px] font-semibold text-[#c9cbea]">Cama dokun: çalış. Yuvarlağa dokun: ezberledim.</p>
+      <p className="mt-4 text-center text-[15px] font-semibold text-(--v-soluk)">Cama dokun: çalış. Yuvarlağa dokun: ezberledim.</p>
     </div>
   )
 }

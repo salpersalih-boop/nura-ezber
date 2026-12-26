@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { hareketAcik } from '../../hooks/useAyarlar'
 import { Gok, Ham, Yagis } from './Gok'
 import { YOL, SEHIRLER, konum } from './rota'
 import { FENER, ankara, cami, hurma, kabe, konya, kopru, minare, sam, servi } from './cizimler'
@@ -36,7 +37,7 @@ function useYuruyus(adim) {
     }
     const bas = yer
     if (bas === adim) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!hareketAcik()) {
       setYer(adim)
       return
     }

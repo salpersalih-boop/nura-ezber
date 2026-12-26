@@ -26,10 +26,11 @@ function oku() {
   }
 }
 
-export default function useHava() {
+export default function useHava(acik = true) {
   const [kayit, setKayit] = useState(oku)
 
   useEffect(() => {
+    if (!acik) return
     let iptal = false
     const yenile = () => {
       const eldeki = oku()
@@ -55,9 +56,9 @@ export default function useHava() {
       iptal = true
       clearInterval(z)
     }
-  }, [])
+  }, [acik])
 
-  if (!kayit) return null
+  if (!acik || !kayit) return null
   const [tur, ad] = turBul(kayit.kod)
   return { tur, yazi: `${ad} ${kayit.derece}°` }
 }

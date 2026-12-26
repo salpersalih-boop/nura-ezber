@@ -1,11 +1,11 @@
-import GorunumSecici from '../GorunumSecici'
+import ProfilDugmesi from '../ProfilDugmesi'
 import VakitIzgara from '../VakitIzgara'
 import { kisaAd, ozetle, rastgele } from '../../lib/ilerleme'
 import { GulPencere, RENK, camlar } from './Vitray'
 
-const STIL = { kutu: 'rounded-t-xl rounded-b', aktif: 'bg-[#ffb020] text-[#241500]', pasif: 'bg-[#2b2850] text-[#f4f3ff]' }
+const STIL = { kutu: 'rounded-t-xl rounded-b', aktif: 'bg-[#ffb020] text-[#241500]', pasif: 'bg-(--v-kutu) text-(--v-yazi)' }
 
-export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, tasarim, onTasarimSec }) {
+export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil }) {
   const o = ozetle({ namazlar, gruplar, detay, bilinenMi, vakitler })
   const g = camlar({ namazlar, gruplar, detay })
   const bitti = o.bilinen === o.toplam
@@ -13,9 +13,10 @@ export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenM
 
   return (
     <div className="relative">
-      <header className="flex items-baseline justify-between gap-3 text-[15px] font-semibold text-[#c9cbea]">
-        <h1 className="text-xl font-bold text-[#f4f3ff]">Nura</h1>
-        <p className="text-right">{o.cuma ? 'Ankara, hayırlı cumalar' : `Ankara, ${o.tarih}`}</p>
+      <header className="-mt-1 flex items-center gap-3 text-[15px] font-semibold text-(--v-soluk)">
+        <h1 className="text-xl font-bold text-(--v-yazi)">Nura</h1>
+        <p className="ml-auto text-right">{o.cuma ? 'Ankara, hayırlı cumalar' : `Ankara, ${o.tarih}`}</p>
+        <ProfilDugmesi onClick={onProfil} className="bg-(--v-kutu) text-(--v-yazi)" />
       </header>
 
       <div className="-mx-5">
@@ -35,7 +36,7 @@ export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenM
 
       <div className="relative z-10">
         {vakitler?.hata && (
-          <button type="button" onClick={vakitler.onTekrar} className="mb-3 min-h-11 w-full rounded-xl bg-[#2b2850] text-[15px] font-bold">
+          <button type="button" onClick={vakitler.onTekrar} className="mb-3 min-h-11 w-full rounded-xl bg-(--v-kutu) text-[15px] font-bold">
             Ezan saatleri alınamadı, tekrar dene
           </button>
         )}
@@ -56,7 +57,7 @@ export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenM
         </div>
         <div className="mt-1.5 grid grid-cols-2 gap-1.5">
           {gruplar.map((gr) => (
-            <button key={gr.id} type="button" onClick={() => onAc(gr.id)} className="min-h-11 rounded-t-xl rounded-b bg-[#2b2850] px-3 text-left text-[15px] font-bold transition active:scale-[0.97]">
+            <button key={gr.id} type="button" onClick={() => onAc(gr.id)} className="min-h-11 rounded-t-xl rounded-b bg-(--v-kutu) px-3 text-left text-[15px] font-bold transition active:scale-[0.97]">
               {gr.ad}
             </button>
           ))}
@@ -73,11 +74,7 @@ export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenM
           </span>
           <span className="shrink-0 text-lg font-bold">{o.oneri ? 'Aydınlat' : 'Başla'}</span>
         </button>
-        {seri?.seri > 0 && <p className="mt-4 text-center text-[15px] font-semibold text-[#c9cbea]">{seri.seri} gündür ışık yakıyorsun</p>}
-
-        <div className="mt-6">
-          <GorunumSecici tasarim={tasarim} onSec={onTasarimSec} />
-        </div>
+        {seri?.seri > 0 && <p className="mt-4 text-center text-[15px] font-semibold text-(--v-soluk)">{seri.seri} gündür ışık yakıyorsun</p>}
       </div>
     </div>
   )

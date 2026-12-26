@@ -1,6 +1,6 @@
 import Ikon from '../Ikon'
 import EzanSaatleri from '../EzanSaatleri'
-import GorunumSecici from '../GorunumSecici'
+import ProfilDugmesi from '../ProfilDugmesi'
 import Aurora from './Aurora'
 import { temaAl } from '../../tema'
 
@@ -75,13 +75,13 @@ function Kadran({ bes, saat, su, siradaki, kalan, cumaVakti, detay, bilinenMi, o
       <svg viewBox={`${-PAY} ${-PAY} ${TOPLAM} ${TOPLAM}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
           <linearGradient id="k-yay" x1="0" y1="1" x2="1" y2="1">
-            <stop offset="0" stopColor="#5eead4" />
-            <stop offset="0.5" stopColor="#818cf8" />
-            <stop offset="1" stopColor="#e879f9" />
+            <stop offset="0" stopColor="var(--k-1)" />
+            <stop offset="0.5" stopColor="var(--k-2)" />
+            <stop offset="1" stopColor="var(--k-3)" />
           </linearGradient>
           <radialGradient id="k-merkez">
-            <stop offset="0" stopColor="#1e293b" stopOpacity="0.85" />
-            <stop offset="1" stopColor="#0f172a" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--color-slate-800)" stopOpacity="0.85" />
+            <stop offset="1" stopColor="var(--color-slate-900)" stopOpacity="0" />
           </radialGradient>
         </defs>
         <circle cx={M} cy={M} r={R - 14} fill="url(#k-merkez)" />
@@ -91,11 +91,11 @@ function Kadran({ bes, saat, su, siradaki, kalan, cumaVakti, detay, bilinenMi, o
           const d = ACI[0] + (i * (ACI[4] - ACI[0])) / 24
           const [x1, y1] = nokta(d, R + 15)
           const [x2, y2] = nokta(d, R + (i % 6 === 0 ? 22 : 19))
-          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgb(255 255 255 / 0.14)" strokeWidth={i % 6 === 0 ? 1.6 : 1} strokeLinecap="round" />
+          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="color-mix(in srgb, var(--color-white) 14%, transparent)" strokeWidth={i % 6 === 0 ? 1.6 : 1} strokeLinecap="round" />
         })}
 
         {/* Gündüz yayı ve gece kısmı */}
-        <path d={yay(ACI[0], ACI[4])} fill="none" stroke="rgb(255 255 255 / 0.07)" strokeWidth="10" strokeLinecap="round" />
+        <path d={yay(ACI[0], ACI[4])} fill="none" stroke="color-mix(in srgb, var(--color-white) 7%, transparent)" strokeWidth="10" strokeLinecap="round" />
         <path d={yay(ACI[4] + 4, 360 + ACI[0] - 4)} fill="none" stroke="rgb(129 140 248 / 0.35)" strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />
         {/* Bugün geçen kısım */}
         {gunduzde && <path d={yay(ACI[0], an)} fill="none" stroke="url(#k-yay)" strokeOpacity="0.4" strokeWidth="10" strokeLinecap="round" />}
@@ -104,13 +104,13 @@ function Kadran({ bes, saat, su, siradaki, kalan, cumaVakti, detay, bilinenMi, o
         {gunduzde ? (
           <path d={yay(an, hedefAci)} fill="none" stroke="url(#k-yay)" strokeWidth="10" strokeLinecap="round" />
         ) : (
-          <path d={yay(an, 360 + ACI[0])} fill="none" stroke="#a5b4fc" strokeWidth="3" strokeLinecap="round" />
+          <path d={yay(an, 360 + ACI[0])} fill="none" stroke="var(--k-gece)" strokeWidth="3" strokeLinecap="round" />
         )}
 
         {/* Şimdiki an */}
-        <circle cx={px} cy={py} r="13" fill={gunesVar ? '#fbbf24' : '#c7d2fe'} className="k-soluk" opacity="0.35" />
-        <circle cx={px} cy={py} r="7.5" fill={gunesVar ? '#fbbf24' : '#e0e7ff'} stroke="#0f172a" strokeWidth="2.5" />
-        {!gunesVar && <circle cx={px + 3} cy={py - 2.5} r="4.5" fill="#0f172a" />}
+        <circle cx={px} cy={py} r="13" fill={gunesVar ? 'var(--k-gunes)' : 'var(--k-ay)'} className="k-soluk" opacity="0.35" />
+        <circle cx={px} cy={py} r="7.5" fill={gunesVar ? 'var(--k-gunes)' : 'var(--k-ay)'} stroke="var(--color-slate-900)" strokeWidth="2.5" />
+        {!gunesVar && <circle cx={px + 3} cy={py - 2.5} r="4.5" fill="var(--color-slate-900)" />}
       </svg>
 
       {/* Gece işareti */}
@@ -141,9 +141,9 @@ function Kadran({ bes, saat, su, siradaki, kalan, cumaVakti, detay, bilinenMi, o
               aria-label={`${n.ad}, ${saat[SAAT[n.id]]}, ${s.bilinen}/${s.toplam} ezber`}
               className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition hover:scale-105 active:scale-95 ${
                 cuma
-                  ? 'bg-amber-400 text-slate-900'
+                  ? 'bg-amber-400 text-neutral-950'
                   : tamam
-                    ? 'bg-emerald-400 text-slate-900'
+                    ? 'bg-emerald-400 text-neutral-950'
                     : aktif
                       ? 'bg-slate-900 text-white shadow-[0_0_24px_rgb(94_234_212/0.45)]'
                       : 'bg-slate-900 text-slate-300'
@@ -151,7 +151,7 @@ function Kadran({ bes, saat, su, siradaki, kalan, cumaVakti, detay, bilinenMi, o
               style={{ left: yuzdeK(x), top: yuzdeK(y), width: boy, height: boy }}
             >
               <svg width={boy} height={boy} className="absolute inset-0 -rotate-90" aria-hidden="true">
-                <circle cx={boy / 2} cy={boy / 2} r={r} fill="none" strokeWidth="3" stroke={aktif ? 'rgb(255 255 255 / 0.9)' : 'rgb(255 255 255 / 0.15)'} />
+                <circle cx={boy / 2} cy={boy / 2} r={r} fill="none" strokeWidth="3" stroke={aktif ? 'color-mix(in srgb, var(--color-white) 90%, transparent)' : 'color-mix(in srgb, var(--color-white) 15%, transparent)'} />
                 {!tamam && !cuma && s.yuzde > 0 && (
                   <circle
                     cx={boy / 2}
@@ -160,7 +160,7 @@ function Kadran({ bes, saat, su, siradaki, kalan, cumaVakti, detay, bilinenMi, o
                     fill="none"
                     strokeWidth="3"
                     strokeLinecap="round"
-                    stroke="#5eead4"
+                    stroke="var(--k-1)"
                     strokeDasharray={c}
                     strokeDashoffset={c * (1 - s.yuzde / 100)}
                     className="transition-all duration-700"
@@ -202,7 +202,7 @@ function Kadran({ bes, saat, su, siradaki, kalan, cumaVakti, detay, bilinenMi, o
 
 function Ozet({ ikon, deger, etiket, renk, gecikme }) {
   return (
-    <div className="k-yukari rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-center backdrop-blur-md" style={{ animationDelay: `${gecikme}s` }}>
+    <div className="k-yukari rounded-2xl border border-white/10 bg-(--k-kart) p-3 text-center backdrop-blur-md" style={{ animationDelay: `${gecikme}s` }}>
       <span className={`mx-auto flex h-8 w-8 items-center justify-center rounded-xl ${renk}`}>
         <Ikon ad={ikon} className="h-4 w-4" />
       </span>
@@ -220,7 +220,7 @@ function Satir({ id, ad, ikon, saat, s, aktif, gecti, gecikme, onAc, rozet }) {
         type="button"
         onClick={() => onAc(id)}
         className={`relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border px-4 py-3 text-left backdrop-blur-md transition active:scale-[0.98] ${
-          aktif ? 'border-teal-300/50 bg-white/[0.08]' : 'border-white/10 bg-white/[0.04] hover:bg-white/[0.07]'
+          aktif ? 'border-teal-300/50 bg-(--k-kart-aktif)' : 'border-white/10 bg-(--k-kart) hover:bg-white/[0.07]'
         }`}
       >
         <span
@@ -228,10 +228,10 @@ function Satir({ id, ad, ikon, saat, s, aktif, gecti, gecikme, onAc, rozet }) {
           style={{ width: `${s.yuzde}%`, animationDelay: `${gecikme + 0.2}s` }}
           aria-hidden="true"
         />
-        {aktif && <span className="k-isilti absolute inset-y-0 w-1/3 bg-linear-to-r from-transparent via-white/10 to-transparent" aria-hidden="true" />}
+        {aktif && <span className="k-isilti absolute inset-y-0 w-1/3 bg-linear-to-r from-transparent via-(--k-parlak) to-transparent" aria-hidden="true" />}
         <span
           className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-            aktif ? 'bg-teal-300 text-slate-900' : s.yuzde >= 100 ? 'bg-emerald-400/20 text-emerald-300' : 'bg-white/10 text-slate-200'
+            aktif ? 'bg-tane-1 text-neutral-950' : s.yuzde >= 100 ? 'bg-emerald-400/20 text-emerald-300' : 'bg-white/10 text-slate-200'
           }`}
         >
           <Ikon ad={ikon} className="h-5 w-5" />
@@ -259,7 +259,7 @@ function Satir({ id, ad, ikon, saat, s, aktif, gecti, gecikme, onAc, rozet }) {
   )
 }
 
-export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, tasarim, onTasarimSec }) {
+export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil }) {
   const tumIdler = [...new Set([...namazlar, ...gruplar].flatMap((n) => n.okuma_sirasi))].filter((id) => detay[id])
   const toplam = tumIdler.filter(bilinenMi).length
   const genel = tumIdler.length ? Math.round((toplam / tumIdler.length) * 100) : 0
@@ -294,7 +294,10 @@ export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenM
               Nura
             </h1>
           </div>
-          {vakitler && <EzanSaatleri {...vakitler} />}
+          <div className="flex items-center gap-2">
+            {vakitler && <EzanSaatleri {...vakitler} />}
+            <ProfilDugmesi onClick={onProfil} className="border border-slate-700/60 bg-slate-800/70 text-slate-200" />
+          </div>
         </header>
 
         <Kadran
@@ -325,7 +328,7 @@ export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenM
             style={{ animationDelay: '0.35s' }}
           >
             <span className="flex w-full items-center gap-3 rounded-[15px] bg-slate-900/80 px-4 py-3 backdrop-blur-md">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-teal-300 to-indigo-400 text-slate-900">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-tane-1 to-indigo-400 text-neutral-950">
                 <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden="true">
                   <path d="M6 4.5v11l9-5.5z" />
                 </svg>
@@ -385,10 +388,6 @@ export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenM
             </ul>
           </section>
         )}
-
-        <div className="k-yukari pt-2" style={{ animationDelay: '0.9s' }}>
-          <GorunumSecici tasarim={tasarim} onSec={onTasarimSec} />
-        </div>
       </div>
     </div>
   )

@@ -48,7 +48,7 @@ export default function EzanSaatleri({ simdi, bugun, hata, cuma, onTekrar }) {
         }`}
       >
         {cuma && (
-          <span className="absolute -left-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-slate-900 shadow">
+          <span className="absolute -left-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-neutral-950 shadow">
             <Ikon ad="cuma" className="h-4 w-4" />
           </span>
         )}

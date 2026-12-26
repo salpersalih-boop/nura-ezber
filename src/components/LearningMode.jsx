@@ -33,12 +33,12 @@ function Anahtar({ acik, onClick, children, t }) {
   )
 }
 
-export default function LearningMode({ dua, bilinen, onBilinen, onGeri, temaId }) {
+export default function LearningMode({ dua, bilinen, onBilinen, onGeri, temaId, mealAcik = false }) {
   const t = temaAl(temaId)
   const [gizli, setGizli] = useState(null) // null = çalışma modu
   const [acilanlar, setAcilanlar] = useState(new Set())
   const [arapcaGoster, setArapcaGoster] = useState(true)
-  const [mealGoster, setMealGoster] = useState(false)
+  const [mealGoster, setMealGoster] = useState(mealAcik)
 
   const testte = gizli !== null
   const toplamGizli = testte ? Object.values(gizli).reduce((t, s) => t + s.size, 0) : 0
@@ -92,8 +92,8 @@ export default function LearningMode({ dua, bilinen, onBilinen, onGeri, temaId }
         {testte && (
           <div className="ml-auto flex items-center gap-3 text-xs text-slate-400">
             <span className="tabular-nums">{acilanlar.size}/{toplamGizli}</span>
-            <button type="button" onClick={testiBaslat} className="text-slate-200 hover:text-white">Karıştır</button>
-            <button type="button" onClick={hepsiniAc} className="text-slate-200 hover:text-white">Cevaplar</button>
+            <button type="button" onClick={testiBaslat} className="text-slate-200 hover:underline">Karıştır</button>
+            <button type="button" onClick={hepsiniAc} className="text-slate-200 hover:underline">Cevaplar</button>
           </div>
         )}
       </div>
@@ -108,7 +108,7 @@ export default function LearningMode({ dua, bilinen, onBilinen, onGeri, temaId }
             <li key={ayet.no} className="rounded-2xl border border-slate-700/50 bg-slate-800/60 p-4">
               <div className="space-y-2.5">
                 {arapcaGoster && (
-                  <p dir="rtl" lang="ar" className="font-arabic text-2xl leading-loose text-slate-50 sm:text-3xl">
+                  <p dir="rtl" lang="ar" className="font-arabic leading-loose text-slate-50" style={{ fontSize: 'var(--arapca-boy)' }}>
                     {ayet.arapca}
                   </p>
                 )}
