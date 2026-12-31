@@ -5,7 +5,7 @@ import { rekatBolumleri, toplamRekat } from '../lib/rekatlar'
 // Duaya gidip dönünce aynı bölüm açık kalsın
 const sonBolum = {}
 
-export default function Rekatlar({ liste, detay, bilinenMi, cuma, onAc, onGeri }) {
+export default function Rekatlar({ liste, detay, bilinenMi, cuma, onAc, onRehber, onGeri }) {
   const bolumler = rekatBolumleri(liste.id, cuma)
   const anahtar = `${liste.id}${cuma}`
   const [secili, setSecili] = useState(sonBolum[anahtar] ?? 0)
@@ -103,6 +103,9 @@ export default function Rekatlar({ liste, detay, bilinenMi, cuma, onAc, onGeri }
             <Dua key={id} id={id} />
           ))}
         </div>
+        <button type="button" onClick={onRehber} className="mt-3 min-h-12 w-full rounded-2xl bg-slate-700 px-4 text-left font-bold transition active:scale-[0.98]">
+          Hareketleri çizimle gör
+        </button>
         {bolum.tur === 'farz' && (
           <>
             <h2 className="mt-5 text-lg font-bold">Cemaatle kılarken</h2>

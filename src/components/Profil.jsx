@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { MOD, YAZI } from '../hooks/useAyarlar'
 import GorunumSecici from './GorunumSecici'
+import TelefonaKur from './TelefonaKur'
 import Yedek from './Yedek'
 
 function Bolum({ baslik, children }) {
@@ -81,6 +82,8 @@ export default function Profil({ ozet, seri, ayarlar, onAyar, tasarim, onTasarim
           </div>
         ))}
       </dl>
+
+      <TelefonaKur temaId={tasarim === 'kadran' ? 'sabah' : tasarim} />
 
       <Bolum baslik="Görünüm">
         <GorunumSecici tasarim={tasarim} onSec={onTasarimSec} />
