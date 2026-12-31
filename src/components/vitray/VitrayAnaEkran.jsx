@@ -1,12 +1,13 @@
 import ModDugmesi from '../ModDugmesi'
 import ProfilDugmesi from '../ProfilDugmesi'
+import TekrarKarti from '../TekrarKarti'
 import VakitIzgara from '../VakitIzgara'
 import { kisaAd, ozetle, rastgele } from '../../lib/ilerleme'
 import { GulPencere, RENK, camlar } from './Vitray'
 
 const STIL = { kutu: 'rounded-t-xl rounded-b', aktif: 'bg-[#ffb020] text-[#241500]', pasif: 'bg-(--v-kutu) text-(--v-yazi)' }
 
-export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil, onMod, karanlik }) {
+export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, vakitler, onProfil, onMod, karanlik }) {
   const o = ozetle({ namazlar, gruplar, detay, bilinenMi, vakitler })
   const g = camlar({ namazlar, gruplar, detay })
   const bitti = o.bilinen === o.toplam
@@ -45,6 +46,8 @@ export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenM
           </button>
         )}
         {bitti && <h2 className="mb-3 text-center text-2xl font-bold leading-tight">Pencerenin tamamı aydınlandı</h2>}
+
+        <TekrarKarti bekleyen={tekrarlar} detay={detay} onAc={onTekrar} className="mb-4 min-h-14 rounded-b-lg rounded-t-[1.4rem] bg-(--v-kutu) px-5 py-3" />
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-[15px] font-semibold">
           {Object.entries(RENK).map(([k, r]) => (

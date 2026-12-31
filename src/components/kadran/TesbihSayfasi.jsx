@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Ikon from '../Ikon'
 import Aurora from './Aurora'
+import RekatDugmesi from '../RekatDugmesi'
 import { temaAl } from '../../tema'
 
 const SAAT = { sabah: 'imsak', ogle: 'ogle', ikindi: 'ikindi', aksam: 'aksam', yatsi: 'yatsi', vitir: 'yatsi' }
@@ -9,7 +10,7 @@ const KIVILCIM = Array.from({ length: 14 }, (_, i) => {
   return { dx: `${Math.cos(a) * 70}px`, dy: `${Math.sin(a) * 50}px`, gecikme: (i % 5) * 0.12, renk: ['#5eead4', '#a5b4fc', '#f0abfc', '#fde68a'][i % 4] }
 })
 
-export default function TesbihSayfasi({ liste, detay, bilinenMi, onDegistir, onAc, onGeri, vakitler }) {
+export default function TesbihSayfasi({ liste, detay, bilinenMi, onDegistir, onAc, onRekat, onGeri, vakitler }) {
   const idler = liste.okuma_sirasi.filter((id) => detay[id])
   const bilinen = idler.filter(bilinenMi).length
   const yuzde = idler.length ? Math.round((bilinen / idler.length) * 100) : 0
@@ -91,6 +92,8 @@ export default function TesbihSayfasi({ liste, detay, bilinenMi, onDegistir, onA
             </p>
           </div>
         </header>
+
+        <RekatDugmesi listeId={liste.id} cuma={Boolean(vakitler?.cuma)} onAc={onRekat} className="rounded-2xl border border-white/10 bg-(--k-kart) px-4" />
 
         {yuzde === 100 ? (
           <div className="k-yukari relative overflow-hidden rounded-2xl border border-teal-300/30 bg-teal-300/10 px-4 py-4 text-center">

@@ -115,7 +115,7 @@
     "subhaneke": {
       "ad": "Sübhaneke Duası",
       "tur": "dua",
-      "aciklama": "İftitah tekbirinden sonra, yalnızca ilk rekatta okunur.",
+      "aciklama": "İlk rekatta, iftitah tekbirinden sonra okunur. İkindinin ve yatsının ilk sünnetinde 3. rekatta da okunur.",
       "ayetler": [
         {
           "no": 1,
@@ -258,7 +258,7 @@
     "allahumme-salli": {
       "ad": "Allâhümme Salli",
       "tur": "dua",
-      "aciklama": "Son oturuşta Ettehiyyâtü'den sonra okunur.",
+      "aciklama": "Son oturuşta Ettehiyyâtü'den sonra okunur. İkindinin ve yatsının ilk sünnetinde ilk oturuşta da okunur.",
       "ayetler": [
         {
           "no": 1,
@@ -283,7 +283,7 @@
     "allahumme-barik": {
       "ad": "Allâhümme Bârik",
       "tur": "dua",
-      "aciklama": "Son oturuşta Allâhümme Salli'den sonra okunur.",
+      "aciklama": "Allâhümme Salli'nin okunduğu her oturuşta, ondan sonra okunur.",
       "ayetler": [
         {
           "no": 1,
@@ -712,7 +712,7 @@
     "allahumme-entes-selam": {
       "ad": "Allâhümme Entesselâm",
       "tur": "dua",
-      "aciklama": "Farz namazdan sonra, selamdan hemen sonra okunur.",
+      "aciklama": "Farz namazın selamından sonra okunur.",
       "ayetler": [
         {
           "no": 1,
@@ -766,16 +766,16 @@
         },
         {
           "no": 2,
-          "arapca": "لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
-          "okunus": "Lehül mülkü ve lehül hamdü yuhyî ve yümît ve hüve alâ külli şey'in kadîr",
-          "meal": "Mülk O'nundur, hamd O'nadır; diriltir ve öldürür, O her şeye kadirdir."
+          "arapca": "لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "okunus": "Lehül mülkü ve lehül hamdü ve hüve alâ külli şey'in kadîr",
+          "meal": "Mülk O'nundur, hamd O'nadır; O her şeye kadirdir."
         }
       ]
     },
     "istigfar": {
       "ad": "İstiğfar",
       "tur": "dua",
-      "aciklama": "Namazdan sonra üç kez okunur.",
+      "aciklama": "Selamdan sonra üç kez okunur.",
       "ayetler": [
         {
           "no": 1,
@@ -791,11 +791,11 @@
       "id": "namaz-sonrasi",
       "ad": "Namaz Sonrası",
       "okuma_sirasi": [
+        "istigfar",
         "allahumme-entes-selam",
         "ayetel-kursi",
         "tesbihat",
-        "tevhid",
-        "istigfar"
+        "tevhid"
       ]
     },
     {

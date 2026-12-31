@@ -12,12 +12,17 @@ import KadranAnaEkran from './components/kadran/KadranAnaEkran'
 import TesbihSayfasi from './components/kadran/TesbihSayfasi'
 import Aurora from './components/kadran/Aurora'
 import Profil from './components/Profil'
+import Rekatlar from './components/Rekatlar'
+import Tekrar from './components/Tekrar'
+import useTekrar, { gunYaz } from './hooks/useTekrar'
+import { rekatBolumleri } from './lib/rekatlar'
 import useAyarlar, { useKaranlik } from './hooks/useAyarlar'
 import useSeri from './hooks/useSeri'
 import { say } from './lib/ilerleme'
 
 const ANA = { tip: 'ana' }
 const LISTELER = [...data.namazlar, ...(data.gruplar ?? [])]
+const TUM_IDLER = [...new Set(LISTELER.flatMap((l) => l.okuma_sirasi))].filter((id) => data.dualar_detay[id])
 
 export default function App() {
   const { bilinenMi, ayarla: ayarlaHam, degistir: degistirHam } = useChecklist()
@@ -32,13 +37,14 @@ export default function App() {
     degistirHam(id)
   }
   const v = useVakitler()
+  const tekrar = useTekrar(TUM_IDLER, bilinenMi, gunYaz(v.simdi))
   const [tasarim, setTasarim] = useTasarim()
   const [ayarlar, onAyar] = useAyarlar()
   const karanlik = useKaranlik(ayarlar.mod)
   useRenkler(tasarim, karanlik)
   const AnaEkran = { yol: YolAnaEkran, vitray: VitrayAnaEkran, kadran: KadranAnaEkran }[tasarim]
   const ListeSayfasi = { yol: YolListe, vitray: VitrayListe, kadran: TesbihSayfasi }[tasarim]
-  // view: { tip: 'ana' } | { tip: 'liste', id } | { tip: 'dua', id, listeId } | { tip: 'profil' }
+  // view: { tip: 'ana' } | { tip: 'liste', id } | { tip: 'dua', id, listeId } | { tip: 'profil' } | { tip: 'rekat', id } | { tip: 'tekrar' }
   const [view, setView] = useState(ANA)
   const dokunus = useRef(null)
 
@@ -74,7 +80,7 @@ export default function App() {
   }
 
   const liste = view.tip === 'liste' ? LISTELER.find((l) => l.id === view.id) : null
-  const tumIdler = [...new Set(LISTELER.flatMap((l) => l.okuma_sirasi))].filter((id) => data.dualar_detay[id])
+  const rekat = view.tip === 'rekat' && rekatBolumleri(view.id) ? LISTELER.find((l) => l.id === view.id) : null
   const dua = view.tip === 'dua' ? data.dualar_detay[view.id] : null
 
   return (
@@ -98,8 +104,8 @@ export default function App() {
         ) : view.tip === 'profil' ? (
           <Profil
             ozet={{
-              bilinen: tumIdler.filter(bilinenMi).length,
-              toplam: tumIdler.length,
+              bilinen: TUM_IDLER.filter(bilinenMi).length,
+              toplam: TUM_IDLER.length,
               vakit: data.namazlar.filter((n) => !say(n, data.dualar_detay, bilinenMi).ilkEksik).length,
             }}
             seri={seri.seri}
@@ -109,6 +115,39 @@ export default function App() {
             onTasarimSec={setTasarim}
             onGeri={geri}
           />
+        ) : view.tip === 'tekrar' ? (
+          <>
+            {tasarim === 'kadran' && <Aurora />}
+            <div className="relative">
+              <Tekrar
+                bekleyen={tekrar.bekleyen}
+                sonraki={tekrar.sonraki}
+                detay={data.dualar_detay}
+                onCevap={(id, hatirladi) => {
+                  seri.kaydet()
+                  tekrar.cevapla(id, hatirladi)
+                }}
+                onDuaAc={(id) => git({ tip: 'dua', id, listeId: 'sabah' })}
+                onGeri={geri}
+                temaId={tasarim === 'kadran' ? 'sabah' : tasarim}
+              />
+            </div>
+          </>
+        ) : rekat ? (
+          <>
+            {tasarim === 'kadran' && <Aurora />}
+            <div className="relative">
+              <Rekatlar
+                key={rekat.id}
+                liste={rekat}
+                detay={data.dualar_detay}
+                bilinenMi={bilinenMi}
+                cuma={v.cuma}
+                onAc={(id) => git({ tip: 'dua', id, listeId: rekat.id })}
+                onGeri={geri}
+              />
+            </div>
+          </>
         ) : liste ? (
           <ListeSayfasi
             liste={liste}
@@ -116,6 +155,7 @@ export default function App() {
             bilinenMi={bilinenMi}
             onDegistir={degistir}
             onAc={(id) => git({ tip: 'dua', id, listeId: liste.id })}
+            onRekat={() => git({ tip: 'rekat', id: liste.id })}
             onGeri={geri}
             vakitler={{ simdi: v.simdi, bugun: v.bugun, cuma: v.cuma }}
             havaAcik={ayarlar.hava}
@@ -130,6 +170,8 @@ export default function App() {
             onAc={(id) => git({ tip: 'liste', id })}
             onDuaAc={(id, listeId) => git({ tip: 'dua', id, listeId })}
             seri={seri}
+            tekrarlar={tekrar.bekleyen}
+            onTekrar={() => git({ tip: 'tekrar' })}
             vakitler={{ simdi: v.simdi, bugun: v.bugun, hata: v.hata, cuma: v.cuma, onTekrar: v.tekrarDene }}
             onProfil={() => git({ tip: 'profil' })}
             onMod={(m) => onAyar('mod', m)}

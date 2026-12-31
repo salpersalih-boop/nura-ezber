@@ -3,6 +3,7 @@ import EzanSaatleri from '../EzanSaatleri'
 import ModDugmesi from '../ModDugmesi'
 import ProfilDugmesi from '../ProfilDugmesi'
 import Aurora from './Aurora'
+import TekrarKarti from '../TekrarKarti'
 import { temaAl } from '../../tema'
 
 const SAAT = { sabah: 'imsak', ogle: 'ogle', ikindi: 'ikindi', aksam: 'aksam', yatsi: 'yatsi', vitir: 'yatsi' }
@@ -260,7 +261,7 @@ function Satir({ id, ad, ikon, saat, s, aktif, gecti, gecikme, onAc, rozet }) {
   )
 }
 
-export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil, onMod, karanlik }) {
+export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, vakitler, onProfil, onMod, karanlik }) {
   const tumIdler = [...new Set([...namazlar, ...gruplar].flatMap((n) => n.okuma_sirasi))].filter((id) => detay[id])
   const toplam = tumIdler.filter(bilinenMi).length
   const genel = tumIdler.length ? Math.round((toplam / tumIdler.length) * 100) : 0
@@ -324,6 +325,8 @@ export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenM
           <Ozet ikon="sonrasi" deger={`${tamamVakit}/${namazlar.length}`} etiket="vakit tamam" renk="bg-indigo-400/15 text-indigo-200" gecikme={0.25} />
           <Ozet ikon="alev" deger={seri?.seri ?? 0} etiket="gün seri" renk={seri?.bugun ? 'bg-orange-400/20 text-orange-300' : 'bg-white/10 text-slate-400'} gecikme={0.3} />
         </div>
+
+        <TekrarKarti bekleyen={tekrarlar} detay={detay} onAc={onTekrar} className="min-h-14 rounded-2xl border border-white/10 bg-(--k-kart) px-4 py-3" />
 
         {/* Şimdi çalış */}
         {oneriId && onDuaAc && (

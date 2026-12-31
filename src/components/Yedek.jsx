@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import data from '../data.json'
 import { AYAR_ANAHTARI, ayarDenetle } from '../hooks/useAyarlar'
+import { TEKRAR_ANAHTARI, tekrarDenetle } from '../hooks/useTekrar'
 
 // Ezber ilerlemesini dosyaya kaydeder ve dosyadan geri yükler.
 const EZBER = 'namaz-pratik:ezber:v2'
@@ -46,7 +47,7 @@ function coz(metin) {
       ([gun, n]) => /^\d{4}-\d{2}-\d{2}$/.test(gun) && Number.isInteger(n) && n > 0,
     ),
   )
-  return { ezber, seri, tasarim: typeof ham.tasarim === 'string' ? ham.tasarim : null, ayarlar: nesneMi(ham.ayarlar) ? ayarDenetle(ham.ayarlar) : null, tarih: ham.tarih }
+  return { ezber, seri, tasarim: typeof ham.tasarim === 'string' ? ham.tasarim : null, ayarlar: nesneMi(ham.ayarlar) ? ayarDenetle(ham.ayarlar) : null, tekrar: tekrarDenetle(ham.tekrar ?? null), tarih: ham.tarih }
 }
 
 const tarihYaz = (t) => {
@@ -65,7 +66,7 @@ export default function Yedek() {
     const simdi = new Date()
     const ezber = okuJson(EZBER)
     const icerik = JSON.stringify(
-      { uygulama: 'nura-ezber', surum: 1, tarih: simdi.toISOString(), ezber, seri: okuJson(SERI), tasarim: okuYazi(TASARIM), ayarlar: okuJson(AYAR_ANAHTARI) },
+      { uygulama: 'nura-ezber', surum: 1, tarih: simdi.toISOString(), ezber, seri: okuJson(SERI), tekrar: okuJson(TEKRAR_ANAHTARI), tasarim: okuYazi(TASARIM), ayarlar: okuJson(AYAR_ANAHTARI) },
       null,
       2,
     )
@@ -119,6 +120,9 @@ export default function Yedek() {
     try {
       localStorage.setItem(EZBER, JSON.stringify(bekleyen.ezber))
       localStorage.setItem(SERI, JSON.stringify(bekleyen.seri))
+      // Eski yedekte tekrar bilgisi yok: silinince yeniden günlere bölünür
+      if (bekleyen.tekrar) localStorage.setItem(TEKRAR_ANAHTARI, JSON.stringify(bekleyen.tekrar))
+      else localStorage.removeItem(TEKRAR_ANAHTARI)
       if (bekleyen.ayarlar) localStorage.setItem(AYAR_ANAHTARI, JSON.stringify(bekleyen.ayarlar))
       if (bekleyen.tasarim) localStorage.setItem(TASARIM, bekleyen.tasarim)
     } catch {
