@@ -7,7 +7,7 @@ import { GulPencere, RENK, camlar } from './Vitray'
 
 const STIL = { kutu: 'rounded-t-xl rounded-b', aktif: 'bg-[#ffb020] text-[#241500]', pasif: 'bg-(--v-kutu) text-(--v-yazi)' }
 
-export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, vakitler, onProfil, onMod, karanlik }) {
+export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, onRehber, vakitler, onProfil, onMod, karanlik }) {
   const o = ozetle({ namazlar, gruplar, detay, bilinenMi, vakitler })
   const g = camlar({ namazlar, gruplar, detay })
   const bitti = o.bilinen === o.toplam
@@ -68,6 +68,9 @@ export default function VitrayAnaEkran({ namazlar, gruplar = [], detay, bilinenM
               {gr.ad}
             </button>
           ))}
+          <button type="button" onClick={onRehber} className="col-span-2 min-h-11 rounded-t-xl rounded-b bg-(--v-kutu) px-3 text-left text-[15px] font-bold transition active:scale-[0.97]">
+            Abdest ve namaz hareketleri
+          </button>
         </div>
 
         <button

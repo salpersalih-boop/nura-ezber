@@ -11,7 +11,7 @@ import YolSahne, { VarisSahne } from './YolSahne'
 
 const STIL = { kutu: 'rounded-xl', aktif: 'bg-[#ffd25c] text-[#123f38]', pasif: 'bg-(--y-kutu) text-(--y-yazi)' }
 
-export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, vakitler, onProfil, onMod, havaAcik, karanlik }) {
+export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, onRehber, vakitler, onProfil, onMod, havaAcik, karanlik }) {
   const hava = useHava(havaAcik)
   const [yoluGez, setYoluGez] = useState(false)
   const o = ozetle({ namazlar, gruplar, detay, bilinenMi, vakitler })
@@ -88,6 +88,9 @@ export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, 
               </button>
             )
           })}
+          <button type="button" onClick={onRehber} className="col-span-2 min-h-12 rounded-xl bg-(--y-kutu) px-3 text-left text-[15px] font-bold transition active:scale-[0.97]">
+            Abdest ve namaz hareketleri
+          </button>
         </div>
         {seri?.seri > 0 && <p className="mt-3 text-center text-[15px] font-semibold">{seri.seri} gündür yoldasın</p>}
       </section>

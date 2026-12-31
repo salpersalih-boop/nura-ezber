@@ -13,6 +13,7 @@ import TesbihSayfasi from './components/kadran/TesbihSayfasi'
 import Aurora from './components/kadran/Aurora'
 import Profil from './components/Profil'
 import Rekatlar from './components/Rekatlar'
+import Rehber from './components/rehber/Rehber'
 import Tekrar from './components/Tekrar'
 import useTekrar, { gunYaz } from './hooks/useTekrar'
 import { rekatBolumleri } from './lib/rekatlar'
@@ -44,7 +45,7 @@ export default function App() {
   useRenkler(tasarim, karanlik)
   const AnaEkran = { yol: YolAnaEkran, vitray: VitrayAnaEkran, kadran: KadranAnaEkran }[tasarim]
   const ListeSayfasi = { yol: YolListe, vitray: VitrayListe, kadran: TesbihSayfasi }[tasarim]
-  // view: { tip: 'ana' } | { tip: 'liste', id } | { tip: 'dua', id, listeId } | { tip: 'profil' } | { tip: 'rekat', id } | { tip: 'tekrar' }
+  // view: { tip: 'ana' } | { tip: 'liste', id } | { tip: 'dua', id, listeId } | { tip: 'profil' } | { tip: 'rekat', id } | { tip: 'tekrar' } | { tip: 'rehber', bolum }
   const [view, setView] = useState(ANA)
   const dokunus = useRef(null)
 
@@ -115,6 +116,19 @@ export default function App() {
             onTasarimSec={setTasarim}
             onGeri={geri}
           />
+        ) : view.tip === 'rehber' ? (
+          <>
+            {tasarim === 'kadran' && <Aurora />}
+            <div className="relative">
+              <Rehber
+                ilkBolum={view.bolum}
+                detay={data.dualar_detay}
+                onDuaAc={(id) => git({ tip: 'dua', id, listeId: 'sabah' })}
+                onGeri={geri}
+                temaId={tasarim === 'kadran' ? 'sabah' : tasarim}
+              />
+            </div>
+          </>
         ) : view.tip === 'tekrar' ? (
           <>
             {tasarim === 'kadran' && <Aurora />}
@@ -144,6 +158,7 @@ export default function App() {
                 bilinenMi={bilinenMi}
                 cuma={v.cuma}
                 onAc={(id) => git({ tip: 'dua', id, listeId: rekat.id })}
+                onRehber={() => git({ tip: 'rehber', bolum: 'namaz' })}
                 onGeri={geri}
               />
             </div>
@@ -172,6 +187,7 @@ export default function App() {
             seri={seri}
             tekrarlar={tekrar.bekleyen}
             onTekrar={() => git({ tip: 'tekrar' })}
+            onRehber={() => git({ tip: 'rehber' })}
             vakitler={{ simdi: v.simdi, bugun: v.bugun, hata: v.hata, cuma: v.cuma, onTekrar: v.tekrarDene }}
             onProfil={() => git({ tip: 'profil' })}
             onMod={(m) => onAyar('mod', m)}

@@ -263,3 +263,8 @@ html[data-hareket="kapali"] *, html[data-hareket="kapali"] *::before, html[data-
   .k-soluk, .k-kivilcim, .k-parla,
   .k-yukari, .k-aurora, .k-nabiz, .k-ciz, .k-dolum, .k-pop, .k-isilti, .k-don { animation: none; }
 }
+
+/* Karanlık modda çizimler göz almasın */
+[data-mod='karanlik'] .cizim {
+  filter: brightness(0.86);
+}

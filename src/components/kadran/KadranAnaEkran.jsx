@@ -261,7 +261,7 @@ function Satir({ id, ad, ikon, saat, s, aktif, gecti, gecikme, onAc, rozet }) {
   )
 }
 
-export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, vakitler, onProfil, onMod, karanlik }) {
+export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, onRehber, vakitler, onProfil, onMod, karanlik }) {
   const tumIdler = [...new Set([...namazlar, ...gruplar].flatMap((n) => n.okuma_sirasi))].filter((id) => detay[id])
   const toplam = tumIdler.filter(bilinenMi).length
   const genel = tumIdler.length ? Math.round((toplam / tumIdler.length) * 100) : 0
@@ -397,6 +397,9 @@ export default function KadranAnaEkran({ namazlar, gruplar = [], detay, bilinenM
             </ul>
           </section>
         )}
+        <button type="button" onClick={onRehber} className="min-h-14 w-full rounded-2xl border border-white/10 bg-(--k-kart) px-4 text-left font-bold transition active:scale-[0.98]">
+          Abdest ve namaz hareketleri
+        </button>
       </div>
     </div>
   )
