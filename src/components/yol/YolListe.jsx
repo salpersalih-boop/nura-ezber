@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import RekatDugmesi from '../RekatDugmesi'
 import Tus from '../Tus'
 import useHava from '../../hooks/useHava'
 import { SAAT, dakikalar, kisaAd, listeAdi, say } from '../../lib/ilerleme'
@@ -9,7 +10,7 @@ import { gokyuzu } from './renkler'
 const ARA = 52
 const UST = 300
 
-export default function YolListe({ liste, detay, bilinenMi, onDegistir, onAc, onGeri, vakitler, havaAcik, karanlik }) {
+export default function YolListe({ liste, detay, bilinenMi, onDegistir, onAc, onRekat, onGeri, vakitler, havaAcik, karanlik }) {
   const hava = useHava(havaAcik)
   const simdi = vakitler?.simdi ?? new Date()
   const g = gokyuzu(simdi.getHours() * 60 + simdi.getMinutes(), dakikalar(vakitler?.bugun), hava?.tur, karanlik)
@@ -57,7 +58,8 @@ export default function YolListe({ liste, detay, bilinenMi, onDegistir, onAc, on
   return (
     <div className="-mx-5 -mb-12 -mt-6" ref={kok}>
       <div className="sticky top-0 z-20 px-3 pt-3">
-        <div className="flex items-center gap-1 rounded-2xl bg-(--y-panel) py-1 pl-1 pr-4 text-(--y-yazi) shadow-[0_3px_12px_rgb(18_63_56/0.25)]">
+        <div className="rounded-2xl bg-(--y-panel) text-(--y-yazi) shadow-[0_3px_12px_rgb(18_63_56/0.25)]">
+        <div className="flex items-center gap-1 py-1 pl-1 pr-4">
           <button type="button" onClick={onGeri} aria-label="Geri" className="flex h-11 w-11 shrink-0 items-center justify-center">
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 5l-5 5 5 5" />
@@ -71,9 +73,11 @@ export default function YolListe({ liste, detay, bilinenMi, onDegistir, onAc, on
             {saat && <span className="block text-sm tabular-nums">{saat}</span>}
           </p>
         </div>
+        <RekatDugmesi listeId={liste.id} cuma={cuma} onAc={onRekat} className="rounded-b-2xl bg-(--y-kutu) px-4" />
+        </div>
       </div>
 
-      <svg viewBox={`0 0 390 ${boy}`} className="-mt-16 block w-full">
+      <svg viewBox={`0 0 390 ${boy}`} className={`${namaz ? '-mt-[6.75rem]' : '-mt-16'} block w-full`}>
         <Gok g={g} hava={hava?.tur} boy={260} />
         <g style={{ isolation: 'isolate' }}>
           <path d={`M0 226Q80 200 195 214T390 218V${boy}H0z`} fill={kar ? '#E3ECF2' : '#8CC56B'} />

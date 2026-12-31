@@ -1,3 +1,4 @@
+import RekatDugmesi from '../RekatDugmesi'
 import Tus from '../Tus'
 import { SAAT, kisaAd, listeAdi, say } from '../../lib/ilerleme'
 import { useYeniYanan } from './Vitray'
@@ -25,7 +26,7 @@ function satirla(ad, sutun) {
   return en
 }
 
-export default function VitrayListe({ liste, detay, bilinenMi, onDegistir, onAc, onGeri, vakitler }) {
+export default function VitrayListe({ liste, detay, bilinenMi, onDegistir, onAc, onRekat, onGeri, vakitler }) {
   const s = say(liste, detay, bilinenMi)
   const yeni = useYeniYanan(s.idler.filter(bilinenMi))
   const saat = vakitler?.bugun?.[SAAT[liste.id]]
@@ -63,6 +64,8 @@ export default function VitrayListe({ liste, detay, bilinenMi, onDegistir, onAc,
         </h1>
         <p className="shrink-0 text-[15px] font-semibold">{s.bilinen === s.toplam ? 'Hepsi yanıyor' : `${s.bilinen} cam yanıyor, ${s.toplam - s.bilinen} kaldı`}</p>
       </div>
+
+      <RekatDugmesi listeId={liste.id} cuma={Boolean(vakitler?.cuma)} onAc={onRekat} className="mb-3 mt-1 rounded-b rounded-t-xl bg-(--v-kutu) px-3.5" />
 
       <svg viewBox={`0 14 390 ${alt + 10}`} className="-mx-5 block w-[calc(100%+2.5rem)] max-w-none">
         <defs>

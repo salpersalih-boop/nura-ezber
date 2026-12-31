@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import ModDugmesi from '../ModDugmesi'
 import ProfilDugmesi from '../ProfilDugmesi'
+import TekrarKarti from '../TekrarKarti'
 import VakitIzgara from '../VakitIzgara'
 import useHava from '../../hooks/useHava'
 import { kisaAd, ozetle, rastgele, say } from '../../lib/ilerleme'
@@ -10,7 +11,7 @@ import YolSahne, { VarisSahne } from './YolSahne'
 
 const STIL = { kutu: 'rounded-xl', aktif: 'bg-[#ffd25c] text-[#123f38]', pasif: 'bg-(--y-kutu) text-(--y-yazi)' }
 
-export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, vakitler, onProfil, onMod, havaAcik, karanlik }) {
+export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, onAc, onDuaAc, seri, tekrarlar, onTekrar, vakitler, onProfil, onMod, havaAcik, karanlik }) {
   const hava = useHava(havaAcik)
   const [yoluGez, setYoluGez] = useState(false)
   const o = ozetle({ namazlar, gruplar, detay, bilinenMi, vakitler })
@@ -62,6 +63,7 @@ export default function YolAnaEkran({ namazlar, gruplar = [], detay, bilinenMi, 
           </span>
           <span className="shrink-0 text-xl font-bold">{o.oneri ? 'Yürü' : 'Başla'}</span>
         </button>
+        <TekrarKarti bekleyen={tekrarlar} detay={detay} onAc={onTekrar} className="mt-3 min-h-14 rounded-[1.25rem] bg-[#ffd25c] px-5 py-2.5 text-[#123f38]" />
         {bitti && (
           <button type="button" onClick={() => setYoluGez((v) => !v)} className="mt-3 min-h-11 w-full text-center text-base font-bold">
             {varis ? 'Yolu gez' : "Kâbe'ye dön"}
